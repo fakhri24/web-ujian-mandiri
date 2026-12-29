@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id" data-theme="light" data-exam-variant="pk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Pembahasan Try Out PK SNBT</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23286983'/><text x='50' y='67' font-size='44' text-anchor='middle' fill='%23faf4ed' font-family='sans-serif' font-weight='bold'>PK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+    <link rel="stylesheet" href="../src/styles/components.css" />
+    <script type="module" src="../src/pembahasan-main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">PK</div>
+          <div>
+            <div class="brand-title">Pembahasan Try Out PK SNBT</div>
+            <div class="brand-sub">20 Soal Geometri &amp; Pengetahuan Kuantitatif</div>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Navigasi portal ujian">
+          <a class="nav-link" href="../">Ujian PM</a>
+          <a class="nav-link" href="./">Ujian PK</a>
+          <a class="nav-link" href="../pembahasan.html">Pembahasan PM</a>
+          <a class="nav-link" href="./pembahasan.html" aria-current="page">Pembahasan PK</a>
+          <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span data-ref="theme-label">Gelap</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="konten-utama" class="app-main">
+      <div class="exam-header-row">
+        <h1>Pembahasan Try Out Penalaran Kuantitatif</h1>
+        <button type="button" class="btn btn-primary btn-sm" data-action="toggle-all-solutions">
+          Buka Semua Pembahasan
+        </button>
+      </div>
+
+      <div class="alert-banner" data-ref="pembahasan-error" data-state="closed" role="alert">
+        Gagal memuat berkas pembahasan PK. Silakan muat ulang halaman.
+      </div>
+
+      <div class="options-stack" data-ref="pembahasan-list"></div>
+    </main>
+
+    <template data-ui="pembahasan-card-template">
+      <article class="panel-card">
+        <div class="pb-head">
+          <h2 data-ref="pb-number"></h2>
+          <span class="key-badge" data-ref="pb-key"></span>
+        </div>
+        <div class="question-stem" data-ref="pb-question"></div>
+        <div class="svg-diagram-box" data-ref="pb-svg" data-state="closed"></div>
+        <ul class="pb-options" data-ref="pb-options" data-state="open"></ul>
+        <details class="pb-details">
+          <summary data-ref="pb-toggle"></summary>
+          <div class="pb-body" data-ref="pb-body"></div>
+        </details>
+      </article>
+    </template>
+  </body>
+</html>

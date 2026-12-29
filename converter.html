@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>CSV to JSON Converter — Ujian Mandiri</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23286983'/><text x='50' y='67' font-size='40' text-anchor='middle' fill='%23faf4ed' font-family='sans-serif' font-weight='bold'>CSV</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <script type="module" src="./src/converter-main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">CSV</div>
+          <div>
+            <div class="brand-title">CSV to JSON Converter</div>
+            <div class="brand-sub">Utilitas Generator data-siswa.json</div>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Navigasi portal ujian">
+          <a class="nav-link" href="./">Ujian PM</a>
+          <a class="nav-link" href="./pk/">Ujian PK</a>
+          <a class="nav-link" href="./pembahasan.html">Pembahasan PM</a>
+          <a class="nav-link" href="./converter.html" aria-current="page">Converter CSV</a>
+          <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span data-ref="theme-label">Gelap</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="konten-utama" class="app-main">
+      <section class="panel-card" aria-labelledby="judul-converter">
+        <h1 id="judul-converter">Konversi CSV Siswa ke JSON</h1>
+        <p class="brand-sub">
+          Simpan data Excel sebagai <strong>CSV (Comma atau Semicolon Delimited)</strong> lalu unggah untuk menghasilkan berkas <code>data-siswa.json</code>.
+        </p>
+
+        <div class="drop-zone" data-ref="drop-zone" data-state="idle">
+          <p>Tarik berkas CSV ke area ini atau pilih dari perangkat.</p>
+          <input
+            id="csv-input"
+            type="file"
+            accept=".csv,text/csv"
+            hidden
+            data-ref="csv-file-input"
+          />
+          <button type="button" class="btn btn-primary" data-action="pick-csv">
+            Pilih Berkas CSV
+          </button>
+        </div>
+
+        <div class="alert-banner" data-ref="converter-status" data-state="closed" role="status"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="json-preview">Pratinjau Output JSON</label>
+          <textarea
+            id="json-preview"
+            class="json-textarea"
+            readonly
+            placeholder="Hasil JSON akan muncul di sini..."
+            data-ref="json-output"
+          ></textarea>
+        </div>
+
+        <button type="button" class="btn btn-success" data-action="download-json" disabled>
+          Unduh data-siswa.json
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

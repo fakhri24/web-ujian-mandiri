@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id" data-theme="light" data-exam-variant="pk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Try Out Penalaran Kuantitatif SNBT</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23286983'/><text x='50' y='67' font-size='48' text-anchor='middle' fill='%23faf4ed' font-family='sans-serif' font-weight='bold'>PK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+    <link rel="stylesheet" href="../src/styles/components.css" />
+    <script type="module" src="../src/exam-main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">PK</div>
+          <div>
+            <div class="brand-title">Try Out Penalaran Kuantitatif SNBT</div>
+            <div class="brand-sub">Pengetahuan Kuantitatif • Durasi 20 Menit</div>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Navigasi portal ujian">
+          <a class="nav-link" href="../">Ujian PM</a>
+          <a class="nav-link" href="./" aria-current="page">Ujian PK</a>
+          <a class="nav-link" href="./pembahasan.html">Pembahasan PK</a>
+          <a class="nav-link" href="../converter.html">Converter CSV</a>
+          <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span data-ref="theme-label">Gelap</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="konten-utama" class="app-main">
+      <div class="alert-banner" data-ref="global-banner" data-state="closed" role="alert"></div>
+
+      <section class="panel-card login-card" data-screen="login" data-state="open" aria-labelledby="judul-login">
+        <h1 id="judul-login">Login Ujian PK</h1>
+        <p class="brand-sub">Masukkan NIS dan password (format NIS+00) untuk memulai Try Out PK berdurasi 20 menit.</p>
+        <form class="field-group" data-ui="login-form">
+          <div class="field-group">
+            <label class="field-label" for="input-nis">Username (NIS)</label>
+            <input
+              id="input-nis"
+              class="input"
+              type="text"
+              autocomplete="username"
+              placeholder="Tuliskan NIS kamu"
+              data-ref="login-nis"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-password">Password</label>
+            <input
+              id="input-password"
+              class="input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Format NIS+00"
+              data-ref="login-password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-ref="login-submit">
+            Masuk
+          </button>
+        </form>
+      </section>
+
+      <section class="panel-card" data-screen="exam" data-state="closed" aria-labelledby="judul-ujian">
+        <div class="exam-header-row">
+          <h1 id="judul-ujian">Try Out Penalaran Kuantitatif SNBT</h1>
+          <div class="timer-pill" data-ref="timer-display" role="timer" aria-live="off">
+            Sisa Waktu: 20:00
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <aside class="nav-sidebar" aria-label="Navigasi nomor soal">
+            <strong>Navigasi Soal</strong>
+            <div class="nav-grid" data-ref="nav-grid"></div>
+            <div class="legend-row">
+              <span>Hijau: Terjawab</span>
+              <span>•</span>
+              <span>Kuning: Ragu</span>
+            </div>
+          </aside>
+
+          <div class="question-stage" data-ref="question-stage">
+            <span class="question-badge" data-ref="question-badge">Soal 1</span>
+            <div class="question-stem" data-ref="question-stem"></div>
+            <div class="svg-diagram-box" data-ref="question-svg" data-state="closed"></div>
+            <div class="options-stack" data-ref="question-options" role="radiogroup" aria-label="Pilihan jawaban"></div>
+
+            <div class="exam-actions-row">
+              <button type="button" class="btn btn-primary" data-action="prev-question">Sebelumnya</button>
+              <button type="button" class="btn btn-doubt" data-action="toggle-doubt" data-state="idle" aria-pressed="false">Ragu</button>
+              <button type="button" class="btn btn-primary" data-action="next-question">Selanjutnya</button>
+            </div>
+            <button type="button" class="btn btn-success btn-block" data-action="open-submit-confirm" disabled>
+              Belum Selesai
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card" data-screen="admin" data-state="closed" aria-labelledby="judul-admin">
+        <div class="exam-header-row">
+          <h1 id="judul-admin">Dashboard Guru — Rekap Nilai PK</h1>
+          <button type="button" class="btn btn-danger btn-sm" data-action="logout-reset">Keluar</button>
+        </div>
+
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary" data-action="open-import-confirm">
+            Import Data Siswa (JSON)
+          </button>
+          <button type="button" class="btn btn-success" data-action="export-csv">
+            Ekspor Skor (CSV)
+          </button>
+        </div>
+
+        <div class="data-table-wrap" tabindex="0" role="region" aria-label="Tabel rekap nilai PK siswa">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">NIS</th>
+                <th scope="col">Nama</th>
+                <th scope="col">Benar</th>
+                <th scope="col">Salah</th>
+                <th scope="col">Kosong</th>
+                <th scope="col">Skor</th>
+              </tr>
+            </thead>
+            <tbody data-ref="admin-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" data-ref="admin-empty" data-state="closed">
+          Belum ada data hasil ujian PK yang masuk.
+        </div>
+      </section>
+
+      <section class="panel-card result-card" data-screen="result" data-state="closed" aria-labelledby="judul-hasil">
+        <h1 id="judul-hasil">Ujian Berhasil Diselesaikan!</h1>
+        <p>Skor TO PK Kamu:</p>
+        <div class="score-hero" data-ref="result-score">0</div>
+        <div class="stats-row">
+          <span class="stat-chip">Benar: <strong data-ref="result-benar">0</strong></span>
+          <span class="stat-chip">Salah: <strong data-ref="result-salah">0</strong></span>
+          <span class="stat-chip">Kosong: <strong data-ref="result-kosong">0</strong></span>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="logout-reset">
+          Keluar &amp; Kembali ke Awal
+        </button>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>Try Out Penalaran Kuantitatif SNBT • Modern Vanilla JS</span>
+        <span>Skor skala 0–1000 • Zero-Cache</span>
+      </div>
+    </footer>
+
+    <dialog class="modal-dialog" data-ui="submit-dialog" closedby="any" aria-labelledby="judul-submit-dialog">
+      <h2 id="judul-submit-dialog">Kumpulkan Jawaban PK?</h2>
+      <p>Pastikan seluruh soal sudah diperiksa. Setelah dikumpulkan, jawaban tidak dapat diubah lagi.</p>
+      <form method="dialog" class="modal-actions">
+        <button type="submit" class="btn">Periksa Kembali</button>
+        <button type="button" class="btn btn-success" data-action="confirm-submit-exam">
+          Ya, Kumpulkan
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="modal-dialog" data-ui="import-dialog" closedby="any" aria-labelledby="judul-import-dialog">
+      <h2 id="judul-import-dialog">Konfirmasi Impor Data Siswa</h2>
+      <p data-ref="import-count-text"></p>
+      <form method="dialog" class="modal-actions">
+        <button type="submit" class="btn">Batal</button>
+        <button type="button" class="btn btn-primary" data-action="confirm-import-users">
+          Unggah ke Database
+        </button>
+      </form>
+    </dialog>
+
+    <template data-ui="nav-btn-template">
+      <button type="button" class="nav-num-btn" data-state="idle"></button>
+    </template>
+
+    <template data-ui="option-radio-template">
+      <label class="option-row" data-state="idle">
+        <input type="radio" />
+        <span data-ref="option-text"></span>
+      </label>
+    </template>
+
+    <template data-ui="admin-row-template">
+      <tr>
+        <td data-ref="col-nis"></td>
+        <td data-ref="col-nama"></td>
+        <td data-ref="col-benar"></td>
+        <td data-ref="col-salah"></td>
+        <td data-ref="col-kosong"></td>
+        <td data-ref="col-skor"></td>
+      </tr>
+    </template>
+  </body>
+</html>
